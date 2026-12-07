@@ -1,0 +1,7 @@
+# attention vector u learning rate (as a fraction of the main lr). AG news, bigrams, lr=0.25, 5 epochs
+# scale=1.0 (same lr as everything else) -> diverged, u norm ~1e7, acc ~49% after 2 epochs
+att_lr_scale  test_acc  ||u||
+0.1           0.2500    nan   (diverged)
+0.01          0.9263    1.01
+0.001         0.9247    0.72
+# -> using 0.01
