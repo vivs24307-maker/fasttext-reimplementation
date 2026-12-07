@@ -151,12 +151,13 @@ class Featurizer:
 
 
 def encode(docs, feat):
-    lens = np.zeros(len(docs) + 1, dtype=np.int64)
+    # docs can be a generator
+    lens = [0]
     chunks = []
-    for i, d in enumerate(docs):
+    for d in docs:
         f = feat(d)
         chunks.append(np.asarray(f, dtype=np.int32))
-        lens[i + 1] = len(f)
+        lens.append(len(f))
     return np.concatenate(chunks), np.cumsum(lens)
 
 
@@ -206,25 +207,55 @@ def load_raw(name):
     return _raw_cache[name]
 
 
+def iter_csv(path):
+    with open(path, encoding="utf-8") as f:
+        for row in csv.reader(f):
+            yield int(row[0]) - 1, tokenize(" ".join(row[1:]))
+
+
 def load(name, ngrams=1, buckets=2_000_000, subwords=False, min_count=1, cache=True):
     """returns train/test Encoded + featurizer. results get cached in cache/ because
-    tokenizing yahoo every time takes forever"""
+    tokenizing yahoo every time takes forever.
+
+    v2: streams the csv twice (1. count words, 2. featurize) instead of keeping every token list
+    in memory. the old version got OOM killed on yahoo (1.4M docs as python lists = ~14GB...)"""
     key = f"{name}_n{ngrams}_b{buckets}_s{subwords if subwords == 'oov' else int(subwords)}_m{min_count}"
     cpath = os.path.join(CACHE_DIR, key + ".npz")
-    Xtr, ytr, Xte, yte = load_raw(name)
-    vocab = Vocab(Xtr, min_count)
+    d = os.path.join(DATA_DIR, DATASETS[name])
+    vpath = os.path.join(CACHE_DIR, f"{name}_vocab.npz")
+    os.makedirs(CACHE_DIR, exist_ok=True)
+
+    if os.path.exists(vpath):
+        z = np.load(vpath, allow_pickle=True)
+        words, counts, ytr, yte = list(z["words"]), z["counts"], z["ytr"], z["yte"]
+    else:
+        t = time.time()
+        cnt, ytr = Counter(), []
+        for y, toks in iter_csv(os.path.join(d, "train.csv")):
+            cnt.update(toks)
+            ytr.append(y)
+        yte = [y for y, _ in iter_csv(os.path.join(d, "test.csv"))]
+        words = [w for w, _ in cnt.most_common()]
+        counts = np.array([cnt[w] for w in words])
+        ytr, yte = np.array(ytr), np.array(yte)
+        np.savez(vpath, words=np.array(words, dtype=object), counts=counts, ytr=ytr, yte=yte)
+        print(f"[data] built vocab for {name}: {len(words)} words ({time.time()-t:.1f}s)")
+
+    vocab = Vocab.__new__(Vocab)
+    vocab.words = [w for w, c in zip(words, counts) if c >= min_count]
+    vocab.w2i = {w: i for i, w in enumerate(vocab.words)}
     feat = Featurizer(vocab, ngrams, buckets, subwords)
+
     if cache and os.path.exists(cpath):
         z = np.load(cpath)
         tr = Encoded(z["trf"], z["tro"], ytr)
         te = Encoded(z["tef"], z["teo"], yte)
     else:
         t = time.time()
-        tr = Encoded(*encode(Xtr, feat), ytr)
-        te = Encoded(*encode(Xte, feat), yte)
+        tr = Encoded(*encode((toks for _, toks in iter_csv(os.path.join(d, "train.csv"))), feat), ytr)
+        te = Encoded(*encode((toks for _, toks in iter_csv(os.path.join(d, "test.csv"))), feat), yte)
         print(f"[data] featurized {key} in {time.time()-t:.1f}s")
         if cache:
-            os.makedirs(CACHE_DIR, exist_ok=True)
             np.savez(cpath, trf=tr.flat, tro=tr.offsets, tef=te.flat, teo=te.offsets)
     nclass = int(ytr.max()) + 1
     return tr, te, feat, nclass

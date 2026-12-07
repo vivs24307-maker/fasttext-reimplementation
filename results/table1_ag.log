@@ -1,0 +1,27 @@
+[data] read ag: 120000 train / 7600 test  (2.4s)
+[data] featurized ag_n1_b10000000_s0_m1 in 1.1s
+ag_ngram1 lr=0.05 val_acc=0.9120
+ag_ngram1 lr=0.1 val_acc=0.9127
+ag_ngram1 lr=0.25 val_acc=0.9132
+ag_ngram1 lr=0.5 val_acc=0.2500
+  epoch 1/5 loss 0.4097 (1.2s)
+  epoch 2/5 loss 0.2511 (2.4s)
+  epoch 3/5 loss 0.2089 (3.6s)
+  epoch 4/5 loss 0.1781 (4.8s)
+  epoch 5/5 loss 0.1535 (5.9s)
+==> ag_ngram1: test acc 91.30 (paper 91.5)  train 6s
+ag_ngram2 lr=0.05 val_acc=0.9110
+ag_ngram2 lr=0.1 val_acc=0.9205
+ag_ngram2 lr=0.25 val_acc=0.9235
+ag_ngram2 lr=0.5 val_acc=0.9217
+  epoch 1/5 loss 0.4134 (1.6s)
+  epoch 2/5 loss 0.1673 (3.1s)
+  epoch 3/5 loss 0.0894 (5.0s)
+  epoch 4/5 loss 0.0488 (6.6s)
+  epoch 5/5 loss 0.0314 (8.2s)
+==> ag_ngram2: test acc 92.34 (paper 92.5)  train 8s
+[data] read dbpedia: 560000 train / 70000 test  (17.1s)
+[data] featurized dbpedia_n1_b10000000_s0_m1 in 7.6s
+dbpedia_ngram1 lr=0.05 val_acc=0.9802
+dbpedia_ngram1 lr=0.1 val_acc=0.9818
+dbpedia_ngram1 lr=0.25 val_acc=0.9825

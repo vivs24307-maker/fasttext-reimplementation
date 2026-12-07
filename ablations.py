@@ -58,7 +58,7 @@ if "ngrams" in which:
 
 if "dim" in which:
     for ds in ["ag"]:
-        for d in [2, 5, 10, 20, 50, 100, 200]:
+        for d in [2, 5, 10, 20, 50, 100]:  # h=200 with 10M buckets = 8GB, got OOM killed
             run(f"dim/{ds}/h{d}", ds, ngrams=2, dim=d)
 
 if "buckets" in which:
