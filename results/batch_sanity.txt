@@ -1,0 +1,10 @@
+# sanity check: does minibatching break fastText's SGD? (AG news, unigrams, h=10, lr decay)
+# bs=1 is the "real" fastText setting but too slow in pytorch, only ran 1 epoch of it
+bs  loss_reduction  lr    test_acc  train_time(s)
+1   sum             0.25  0.9088    45.8   (1 epoch only!)
+16  sum             0.25  0.9118    18.5
+16  mean            0.25  0.8961    20.1   <- mean reduction = effectively lr/16, undertrains
+16  mean            2.0   0.9136    22.0
+64  sum             0.25  0.9130    6.7
+64  sum             0.1   0.9132    6.9
+# -> going with bs=64 + summed loss for everything. per-example step size stays ~lr like in fastText.
