@@ -1,0 +1,82 @@
+{
+  "top_words": {
+    "World": [
+      "hostages",
+      "iraqis",
+      "arafat",
+      "embassy",
+      "afghan",
+      "fallujah",
+      "haiti",
+      "kashmir",
+      "coup",
+      "democrats",
+      "militants",
+      "beslan"
+    ],
+    "Sports": [
+      "quarterback",
+      "nascar",
+      "auburn",
+      "pitcher",
+      "eagles",
+      "nhl",
+      "striker",
+      "cleveland",
+      "ticker",
+      "teams",
+      "seed",
+      "wenger"
+    ],
+    "Business": [
+      "mutual",
+      "retailers",
+      "producer",
+      "enron",
+      "retailer",
+      "unemployment",
+      "yukos",
+      "mortgage",
+      "fannie",
+      "steel",
+      "debt",
+      "mae"
+    ],
+    "Sci/Tech": [
+      "xbox",
+      "spaceshipone",
+      "wi-fi",
+      "nasa",
+      "ship",
+      "dual-core",
+      "open-source",
+      "voip",
+      "networking",
+      "photo",
+      "saturn",
+      "plus"
+    ]
+  },
+  "most_ignored": [
+    "reuters",
+    "s",
+    ".",
+    "the",
+    "u",
+    ")",
+    "&lt",
+    "#39",
+    "a",
+    ",",
+    "but",
+    "according",
+    "of",
+    "on",
+    "in"
+  ],
+  "deletion": {
+    "full": 0.9263157894736842,
+    "minus_top_word": 0.9189473684210526,
+    "minus_random_word": 0.9221052631578948
+  }
+}

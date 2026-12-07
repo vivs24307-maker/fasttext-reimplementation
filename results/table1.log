@@ -1,0 +1,54 @@
+[data] read dbpedia: 560000 train / 70000 test  (18.7s)
+dbpedia_ngram1 lr=0.1 val_acc=0.9818
+dbpedia_ngram1 lr=0.25 val_acc=0.9825
+  epoch 1/5 loss 0.1388 (6.1s)
+  epoch 2/5 loss 0.0538 (12.2s)
+  epoch 3/5 loss 0.0374 (20.3s)
+  epoch 4/5 loss 0.0279 (27.6s)
+  epoch 5/5 loss 0.0223 (35.1s)
+==> dbpedia_ngram1: test acc 98.29 (paper 98.1)  train 35s
+[data] featurized dbpedia_n2_b10000000_s0_m1 in 18.8s
+dbpedia_ngram2 lr=0.1 val_acc=0.9832
+dbpedia_ngram2 lr=0.25 val_acc=0.9855
+  epoch 1/5 loss 0.1479 (9.8s)
+  epoch 2/5 loss 0.0355 (19.3s)
+  epoch 3/5 loss 0.0188 (28.4s)
+  epoch 4/5 loss 0.0117 (38.2s)
+  epoch 5/5 loss 0.0088 (47.4s)
+==> dbpedia_ngram2: test acc 98.58 (paper 98.6)  train 47s
+[data] read yelp_p: 560000 train / 38000 test  (46.4s)
+yelp_p_ngram1 lr=0.1 val_acc=0.9320
+yelp_p_ngram1 lr=0.25 val_acc=0.9324
+  epoch 1/5 loss 0.2600 (9.9s)
+  epoch 2/5 loss 0.2051 (19.9s)
+  epoch 3/5 loss 0.1910 (30.5s)
+  epoch 4/5 loss 0.1819 (41.5s)
+  epoch 5/5 loss 0.1752 (53.0s)
+==> yelp_p_ngram1: test acc 93.64 (paper 93.8)  train 53s
+yelp_p_ngram2 lr=0.1 val_acc=0.9536
+yelp_p_ngram2 lr=0.25 val_acc=0.9543
+  epoch 1/5 loss 0.2190 (16.6s)
+  epoch 2/5 loss 0.1468 (32.1s)
+  epoch 3/5 loss 0.1221 (48.5s)
+  epoch 4/5 loss 0.1026 (63.8s)
+  epoch 5/5 loss 0.0872 (79.3s)
+==> yelp_p_ngram2: test acc 95.62 (paper 95.7)  train 79s
+[data] built vocab for yahoo: 1352015 words (82.9s)
+[data] featurized yahoo_n1_b10000000_s0_m1 in 101.8s
+yahoo_ngram1 lr=0.1 val_acc=0.7155
+yahoo_ngram1 lr=0.25 val_acc=0.7164
+  epoch 1/5 loss 1.1330 (22.3s)
+  epoch 2/5 loss 0.9913 (43.4s)
+  epoch 3/5 loss 0.9439 (63.2s)
+  epoch 4/5 loss 0.9080 (83.3s)
+  epoch 5/5 loss 0.8764 (103.9s)
+==> yahoo_ngram1: test acc 71.88 (paper 72.0)  train 104s
+[data] featurized yahoo_n2_b10000000_s0_m1 in 143.9s
+yahoo_ngram2 lr=0.1 val_acc=0.7209
+yahoo_ngram2 lr=0.25 val_acc=0.7184
+  epoch 1/5 loss 1.1486 (26.5s)
+  epoch 2/5 loss 0.9020 (54.6s)
+  epoch 3/5 loss 0.8052 (82.9s)
+  epoch 4/5 loss 0.7185 (111.7s)
+  epoch 5/5 loss 0.6404 (141.8s)
+==> yahoo_ngram2: test acc 72.33 (paper 72.3)  train 142s

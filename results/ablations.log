@@ -1,0 +1,54 @@
+[data] read ag: 120000 train / 7600 test  (2.5s)
+[data] featurized ag_n2_b10000_s0_m1 in 2.8s
+buckets/ag/b10000                        acc=90.84  train=8.2s
+[data] featurized ag_n2_b100000_s0_m1 in 3.3s
+buckets/ag/b100000                       acc=92.04  train=7.9s
+[data] featurized ag_n2_b1000000_s0_m1 in 3.2s
+buckets/ag/b1000000                      acc=92.30  train=9.3s
+buckets/ag/b10000000                     acc=92.34  train=8.5s
+[data] read yelp_p: 560000 train / 38000 test  (41.6s)
+[data] featurized yelp_p_n2_b10000_s0_m1 in 35.2s
+buckets/yelp_p/b10000                    acc=94.44  train=64.3s
+[data] featurized yelp_p_n2_b100000_s0_m1 in 32.5s
+buckets/yelp_p/b100000                   acc=95.30  train=70.9s
+[data] featurized yelp_p_n2_b1000000_s0_m1 in 34.2s
+buckets/yelp_p/b1000000                  acc=95.61  train=63.3s
+buckets/yelp_p/b10000000                 acc=95.62  train=78.5s
+schedule/ag/decay_ep1                    acc=91.17  train=1.8s
+schedule/ag/const_ep1                    acc=91.28  train=1.8s
+schedule/ag/decay_ep2                    acc=92.17  train=3.3s
+schedule/ag/const_ep2                    acc=91.46  train=3.7s
+schedule/ag/decay_ep5                    acc=92.34  train=9.5s
+schedule/ag/const_ep5                    acc=91.50  train=9.4s
+schedule/ag/decay_ep10                   acc=92.51  train=19.7s
+schedule/ag/const_ep10                   acc=91.86  train=18.4s
+schedule/ag/decay_ep20                   acc=92.46  train=38.7s
+schedule/ag/const_ep20                   acc=91.88  train=38.9s
+schedule/ag/const_lr0.05_ep5             acc=92.20  train=9.6s
+schedule/ag/const_lr0.05_ep10            acc=92.24  train=19.4s
+mincount/ag/mc1                          acc=92.34  train=8.6s
+[data] featurized ag_n2_b10000000_s0_m2 in 3.9s
+mincount/ag/mc2                          acc=92.34  train=8.5s
+[data] featurized ag_n2_b10000000_s0_m5 in 3.0s
+mincount/ag/mc5                          acc=92.29  train=9.7s
+[data] featurized ag_n2_b10000000_s0_m10 in 3.3s
+mincount/ag/mc10                         acc=92.32  train=8.6s
+seeds/ag/n1/s0                           acc=91.30  train=6.8s
+seeds/ag/n1/s1                           acc=91.39  train=7.1s
+seeds/ag/n1/s2                           acc=91.36  train=7.5s
+seeds/ag/n1/s3                           acc=91.38  train=7.9s
+seeds/ag/n1/s4                           acc=91.29  train=7.3s
+seeds/ag/n2/s0                           acc=92.34  train=10.7s
+seeds/ag/n2/s1                           acc=92.41  train=10.2s
+seeds/ag/n2/s2                           acc=92.18  train=9.0s
+seeds/ag/n2/s3                           acc=92.21  train=9.4s
+seeds/ag/n2/s4                           acc=92.16  train=8.7s
+ag ngram=1: 91.34 +- 0.04
+ag ngram=2: 92.26 +- 0.10
+loss/ag/softmax                          acc=92.34  train=8.6s
+loss/ag/hs                               acc=92.05  train=10.4s
+[data] built vocab for dbpedia: 802998 words (22.5s)
+loss/dbpedia/softmax                     acc=98.58  train=43.3s
+loss/dbpedia/hs                          acc=98.24  train=51.8s
+loss/yahoo/softmax                       acc=72.05  train=145.3s
+loss/yahoo/hs                            acc=71.65  train=156.5s

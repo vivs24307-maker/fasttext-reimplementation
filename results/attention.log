@@ -1,0 +1,14 @@
+ag/mean/lr0.1                acc 92.17  train 8s  test 0.0s
+ag/mean/lr0.25               acc 92.34  train 8s  test 0.0s
+ag/attn/lr0.1                acc 92.55  train 17s  test 0.0s
+ag/attn/lr0.25               acc 92.63  train 17s  test 0.0s
+[data] built vocab for yelp_p: 370428 words (42.2s)
+yelp_p/mean/lr0.1            acc 95.62  train 65s  test 0.2s
+yelp_p/mean/lr0.25           acc 95.62  train 68s  test 0.2s
+yelp_p/attn/lr0.1            acc 95.68  train 153s  test 0.7s
+yelp_p/attn/lr0.25           acc 95.59  train 159s  test 0.7s
+dbpedia/mean/lr0.1           acc 98.45  train 40s  test 0.1s
+dbpedia/mean/lr0.25          acc 98.58  train 42s  test 0.1s
+dbpedia/attn/lr0.1           acc 98.40  train 93s  test 0.3s
+dbpedia/attn/lr0.25          acc 98.59  train 97s  test 0.3s
+ALLDONE

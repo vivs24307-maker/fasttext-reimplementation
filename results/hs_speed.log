@@ -1,0 +1,6 @@
+K=     10  softmax      3.3us/ex   hs    5.0us/ex   speedup    0.7x   (expected path len 2.9, max 5)
+K=    100  softmax      4.2us/ex   hs    5.8us/ex   speedup    0.7x   (expected path len 5.0, max 9)
+K=   1000  softmax      5.0us/ex   hs    6.3us/ex   speedup    0.8x   (expected path len 6.8, max 14)
+K=  10000  softmax     45.9us/ex   hs    5.2us/ex   speedup    8.9x   (expected path len 8.4, max 17)
+K= 100000  softmax    406.0us/ex   hs    6.1us/ex   speedup   66.7x   (expected path len 9.7, max 21)
+K= 300000  softmax   1243.2us/ex   hs    6.8us/ex   speedup  183.2x   (expected path len 10.3, max 22)

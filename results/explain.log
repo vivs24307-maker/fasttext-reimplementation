@@ -1,0 +1,8 @@
+[data] read ag: 120000 train / 7600 test  (2.6s)
+wrote plots/explanations.html
+World    : hostages, iraqis, arafat, embassy, afghan, fallujah, haiti, kashmir, coup, democrats, militants, beslan
+Sports   : quarterback, nascar, auburn, pitcher, eagles, nhl, striker, cleveland, ticker, teams, seed, wenger
+Business : mutual, retailers, producer, enron, retailer, unemployment, yukos, mortgage, fannie, steel, debt, mae
+Sci/Tech : xbox, spaceshipone, wi-fi, nasa, ship, dual-core, open-source, voip, networking, photo, saturn, plus
+most ignored: reuters, s, ., the, u, ), &lt, #39, a, ,, but, according, of, on, in
+deletion test: full 92.63 | -top attended word 91.89 | -random word 92.21
