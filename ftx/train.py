@@ -1,3 +1,4 @@
+import os
 import time
 
 import numpy as np
@@ -20,7 +21,7 @@ def evaluate(model, data, bs=4096):
 
 
 def train(tr, te, nfeatures, nclass, dim=10, epochs=5, lr=0.25, bs=64, lr_decay=True,
-          pool="mean", loss="softmax", seed=0, reduce="sum", att_lr_scale=0.01, verbose=True, eval_every_epoch=False, threads=4):
+          pool="mean", loss="softmax", seed=0, reduce="sum", att_lr_scale=0.01, verbose=True, eval_every_epoch=False, threads=None):
     """
     SGD with linearly decaying learning rate like in the paper.
 
@@ -32,7 +33,7 @@ def train(tr, te, nfeatures, nclass, dim=10, epochs=5, lr=0.25, bs=64, lr_decay=
     """
     torch.manual_seed(seed)
     np.random.seed(seed)
-    torch.set_num_threads(threads)
+    torch.set_num_threads(threads or int(os.environ.get("FT_THREADS", 4)))
 
     counts = np.bincount(tr.labels, minlength=nclass)
     model = FastText(nfeatures, dim, nclass, pool=pool, loss=loss, class_counts=counts)

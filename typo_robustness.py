@@ -11,6 +11,10 @@ Models (all h=10, bigrams, 5 epochs, 2M buckets):
   word+aug        : original fastText, trained on clean + typo'd copy of train (p=0.2)
   subword         : + char 3-5 grams
   subword+aug     : both
+  hybrid+aug      : (added after the first results) char n-grams ONLY for OOV tokens. the full subword
+                    model loses ~1 point on clean text because 13 subword vectors per word dilute
+                    the average. hybrid = exactly the word model on clean text. needs the augmentation
+                    though, otherwise the subword vectors never see a training signal.
 """
 import json
 import os
@@ -39,7 +43,8 @@ def concat(a, b):
 
 
 for name, sub, aug in [("word", False, False), ("word+aug", False, True),
-                       ("subword", True, False), ("subword+aug", True, True)]:
+                       ("subword", True, False), ("subword+aug", True, True),
+                       ("hybrid+aug", "oov", True)]:
     if name in R:
         continue
     tr, te, feat, K = load(DS, ngrams=2, buckets=BUCKETS, subwords=sub)

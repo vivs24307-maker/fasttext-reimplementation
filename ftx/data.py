@@ -136,9 +136,10 @@ class Featurizer:
         ids = [w2i[t] for t in tokens if t in w2i]
         feats = list(ids)
         if self.subwords:
-            # every token (also OOV ones!) contributes its char n-grams
+            # every token (also OOV ones!) contributes its char n-grams.
+            # subwords="oov" -> only OOV tokens get char n-grams (my hybrid, see typo_robustness.py)
             for t in tokens:
-                if t:
+                if t and (self.subwords != "oov" or t not in w2i):
                     feats.extend(self.subword_ids(t))
         if self.ngrams > 1 and len(ids) > 1:
             # NOTE: fastText computes n-grams over in-vocab words only, OOV tokens are skipped. doing the same.
@@ -208,7 +209,7 @@ def load_raw(name):
 def load(name, ngrams=1, buckets=2_000_000, subwords=False, min_count=1, cache=True):
     """returns train/test Encoded + featurizer. results get cached in cache/ because
     tokenizing yahoo every time takes forever"""
-    key = f"{name}_n{ngrams}_b{buckets}_s{int(subwords)}_m{min_count}"
+    key = f"{name}_n{ngrams}_b{buckets}_s{subwords if subwords == 'oov' else int(subwords)}_m{min_count}"
     cpath = os.path.join(CACHE_DIR, key + ".npz")
     Xtr, ytr, Xte, yte = load_raw(name)
     vocab = Vocab(Xtr, min_count)
