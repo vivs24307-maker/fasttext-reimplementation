@@ -32,7 +32,10 @@ for ds in args.datasets.split(","):
     for pool in ["mean", "attn"]:
         for lr in [0.1, 0.25]:
             key = f"{ds}/{pool}/lr{lr}"
-            if key in R:
+            # the AG attention model is needed by predict.py / explain.py, so retrain it if the
+            # saved weights are missing (e.g. fresh clone: results are in git, cache/ is not)
+            need_model = pool == "attn" and ds == "ag" and lr == 0.25 and not os.path.exists("cache/ag_attn.pt")
+            if key in R and not need_model:
                 continue
             model, r = train(tr, te, feat.nfeatures, K, lr=lr, pool=pool, verbose=False)
             R[key] = {"test_acc": r["test_acc"], "train_time": r["train_time"], "test_time": r["test_time"]}
